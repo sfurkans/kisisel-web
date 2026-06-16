@@ -1,0 +1,51 @@
+export const projects = [
+  {
+    title: 'Algorithms & Data Structures',
+    description: 'An interactive learning platform that visualizes searching, sorting algorithms, and data structures step by step. Includes BFS, DFS, Dijkstra, sorting algorithms, Binary Tree, Hash Table, and Big-O analysis.',
+    tags: ['React', 'React Router', 'JavaScript', 'Vite'],
+    github: 'https://github.com/sfurkans/algo-veri',
+    live: 'https://algoritma-veri.netlify.app/',
+  },
+  {
+    title: 'CV Builder',
+    description: 'An online CV/resume builder with live preview and PDF export. A full-stack project offering user accounts, saved CV management, and multiple template support.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'PostgreSQL'],
+    github: 'https://github.com/sfurkans/cv-in',
+    live: 'https://cv-in.vercel.app/',
+  },
+  {
+    title: 'Özer Oto',
+    description: 'A corporate showcase website for an auto electrical and accessories company. Features services, products, gallery, and contact pages with an animated, modern, and mobile-friendly interface.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    github: 'https://github.com/sfurkans/ozeroto',
+    live: 'https://ozeroto.vercel.app/',
+  },
+  {
+    title: 'Finance Tracker',
+    description: 'A personal finance app for tracking income and expenses, budget limits, and reporting with charts. A full-stack project featuring JWT authentication, account management, and an admin panel.',
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Recharts'],
+    github: 'https://github.com/sfurkans/finance-tracker',
+    live: 'https://finans-tracker.netlify.app/login',
+  },
+  {
+    title: 'Hotel Management System',
+    description: 'A hotel automation system for managing rooms, customers, reservations, and payments. An ASP.NET Core MVC application featuring role-based user login, a statistics dashboard, and PDF reporting.',
+    tags: ['C#', 'ASP.NET Core', 'Entity Framework', 'SQL Server'],
+    github: 'https://github.com/sfurkans/otelyonetim1',
+    live: '#',
+  },
+  {
+    title: 'World Cup 2026',
+    description: 'An interactive web app for tracking groups, knockout stages, match fixtures, standings, and statistics for the 2026 FIFA World Cup. Includes data management support through an admin panel.',
+    tags: ['React', 'React Router', 'Vite', 'JavaScript'],
+    github: 'https://github.com/sfurkans/wc-26',
+    live: 'https://wwc-26.vercel.app/',
+  },
+  {
+    title: 'Barbershop Appointment System',
+    description: 'A barbershop/salon app offering online booking, appointment management, and working-hours settings. A full-stack project with user login and an admin panel for managing services, appointments, and days off.',
+    tags: ['React', 'Tailwind CSS', 'Express', 'PostgreSQL'],
+    github: 'https://github.com/sfurkans/barbershop',
+    live: 'https://bays-berber.vercel.app/',
+  },
+]

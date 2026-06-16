@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#07111c; font-family:'Segoe UI',system-ui,sans-serif; padding:48px; display:flex; flex-direction:column; gap:64px; }
+
+/* ─── Bölüm başlığı ─────────────────────────────── */
+.section-label {
+  font-family:'Courier New',monospace;
+  font-size:11px;
+  color:#00e676;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-desc {
+  font-size:12px;
+  color:#7a8fa6;
+  margin-bottom:24px;
+  line-height:1.7;
+  max-width:700px;
+}
+
+/* ─── Wireframe canvas ──────────────────────────── */
+.canvas {
+  width:100%;
+  height:520px;
+  border:1px solid #ffffff12;
+  border-radius:16px;
+  overflow:hidden;
+  position:relative;
+  background:#0d1b2a;
+}
+
+/* ─── Ortak blok ────────────────────────────────── */
+.blk {
+  background:#ffffff06;
+  border:1px solid #ffffff10;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Courier New',monospace;
+  font-size:10px;
+  color:#4a5a6a;
+  letter-spacing:.06em;
+}
+.blk.accent { background:#00e67610; border-color:#00e67630; color:#00e676; }
+.blk.hero-bg { background:#091c2d; border-color:#00e67620; }
+
+/* badge */
+.badge {
+  display:inline-flex;
+  align-items:center;
+  background:#00e67612;
+  border:1px solid #00e67628;
+  color:#00e676;
+  font-family:'Courier New',monospace;
+  font-size:9px;
+  padding:3px 10px;
+  border-radius:5px;
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+
+/* label küçük yeşil */
+.lbl {
+  font-family:'Courier New',monospace;
+  font-size:9px;
+  color:#00e676;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* nav link */
+.nav-link {
+  font-family:'Courier New',monospace;
+  font-size:10px;
+  color:#4a5a6a;
+  padding:5px 8px;
+  border-radius:5px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.nav-link.active { color:#00e676; background:#00e67610; }
+
+/* separator */
+.sep { background:#ffffff08; }
+
+/* dot */
+.dot { width:7px; height:7px; border-radius:50%; background:#00e676; flex-shrink:0; }
+.dot-dim { width:5px; height:5px; border-radius:50%; background:#ffffff20; }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     01 — SCROLL-SNAP + TAM EKRAN
+═════════════════════════════════════════════════ -->
+<div>
+  <div class="section-label">// 01 — scroll-snap + tam ekran bölümler</div>
+  <div class="section-desc">
+    Her bölüm tam ekran yüksekliğinde. Kaydırınca sayfa "snap" yaparak bir sonraki bölüme kilitlenir.
+    Sağ kenarda hangi bölümde olduğunu gösteren nokta navigasyon var.
+  </div>
+
+  <div class="canvas" style="display:flex;">
+
+    <!-- Sayfa görünümü -->
+    <div style="flex:1; padding:0; position:relative; display:flex; flex-direction:column;">
+
+      <!-- Aktif bölüm = HERO (tam ekran simülasyonu) -->
+      <div style="flex:1; padding:48px 56px; display:flex; flex-direction:column; justify-content:center; gap:16px; position:relative; border-right:1px solid #ffffff08;">
+        <div class="lbl">&lt; HOŞ GELDİNİZ /&gt;</div>
+        <div style="font-size:48px; font-weight:800; line-height:1.1; color:#fff;">
+          Furkan<br><span style="color:#00e676;">Sahin</span>
+        </div>
+        <div style="font-family:'Courier New',monospace; font-size:14px; color:#7a8fa6;">
+          Yazılım Geliştirici<span style="color:#00e676; animation:blink 1s infinite;">_</span>
+        </div>
+        <div style="font-size:12px; color:#5a6a7a; max-width:380px; line-height:1.7;">
+          Modern web teknolojileriyle kullanıcı odaklı, temiz ve performanslı uygulamalar geliştiriyorum.
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <div class="badge">GitHub</div>
+          <div class="badge">LinkedIn</div>
+          <div class="badge">Email</div>
+        </div>
+
+        <!-- Scroll hint -->
+        <div style="position:absolute; bottom:24px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:4px; color:#00e67640;">
+          <div style="font-family:'Courier New',monospace; font-size:9px; letter-spacing:.1em; color:#ffffff20;">KAYDIR</div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sağ kenarda dot navigasyon + önizleme bölümleri -->
+    <div style="width:200px; flex-shrink:0; display:flex; flex-direction:column;">
+
+      <!-- Dot nav -->
+      <div style="position:absolute; right:224px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:2;">
+        <div class="dot"></div>
+        <div class="dot-dim"></div>
+        <div class="dot-dim"></div>
+        <div class="dot-dim"></div>
+      </div>
+
+      <!-- Diğer bölümlerin önizlemesi küçük bantlar olarak -->
+      <div style="flex:1; background:#091520; border-left:1px solid #ffffff08; padding:16px 14px; display:flex; flex-direction:column; gap:8px; justify-content:center;">
+        <div style="font-family:'Courier New',monospace; font-size:9px; color:#ffffff20; letter-spacing:.1em; margin-bottom:4px;">BÖLÜMLER</div>
+
+        <!-- aktif -->
+        <div style="background:#00e67610; border:1px solid #00e67625; border-radius:6px; padding:10px 12px;">
+          <div class="lbl" style="font-size:9px;">01 — HERO</div>
+          <div style="font-size:10px; color:#ffffff60; margin-top:3px;">Aktif bölüm</div>
+        </div>
+
+        <div class="blk" style="height:52px; flex-direction:column; gap:3px; align-items:flex-start; padding:10px 12px; justify-content:center;">
+          <div style="font-size:9px; color:#ffffff30; font-family:'Courier New',monospace; letter-spacing:.06em;">02 — HAKKIMDA</div>
+          <div style="width:60%; height:3px; background:#ffffff08; border-radius:2px;"></div>
+        </div>
+        <div class="blk" style="height:52px; flex-direction:column; gap:3px; align-items:flex-start; padding:10px 12px; justify-content:center;">
+          <div style="font-size:9px; color:#ffffff30; font-family:'Courier New',monospace; letter-spacing:.06em;">03 — YETENEKLER</div>
+          <div style="width:45%; height:3px; background:#ffffff08; border-radius:2px;"></div>
+        </div>
+        <div class="blk" style="height:52px; flex-direction:column; gap:3px; align-items:flex-start; padding:10px 12px; justify-content:center;">
+          <div style="font-size:9px; color:#ffffff30; font-family:'Courier New',monospace; letter-spacing:.06em;">04 — PROJELER</div>
+          <div style="width:70%; height:3px; background:#ffffff08; border-radius:2px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     02 — SOL SABİT SIDEBAR
+═════════════════════════════════════════════════ -->
+<div>
+  <div class="section-label">// 02 — sol sabit sidebar</div>
+  <div class="section-desc">
+    Sol panel sayfaya yapışık kalır, sağ taraf normal scroll eder.
+    İsim, navigasyon linkleri ve sosyal ikonlar her zaman görünür durumda.
+  </div>
+
+  <div class="canvas" style="display:flex;">
+
+    <!-- SABİT SOL PANEL -->
+    <div style="width:220px; flex-shrink:0; background:#091520; border-right:1px solid #ffffff0a; padding:36px 24px; display:flex; flex-direction:column; gap:0;">
+
+      <!-- İsim -->
+      <div style="margin-bottom:6px;">
+        <div style="font-size:22px; font-weight:700; color:#fff; line-height:1.2;">Furkan<br><span style="color:#00e676;">Sahin</span></div>
+        <div style="font-family:'Courier New',monospace; font-size:10px; color:#4a5a6a; margin-top:6px;">Frontend Developer</div>
+      </div>
+
+      <div style="height:1px; background:#ffffff08; margin:20px 0;"></div>
+
+      <!-- Nav linkleri -->
+      <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:auto;">
+        <div class="nav-link active"><div class="dot" style="width:5px;height:5px;"></div> Hakkımda</div>
+        <div class="nav-link">— Yetenekler</div>
+        <div class="nav-link">— Projeler</div>
+        <div class="nav-link">— İletişim</div>
+      </div>
+
+      <div style="height:1px; background:#ffffff08; margin:20px 0;"></div>
+
+      <!-- Sosyal ikonlar -->
+      <div style="display:flex; gap:8px;">
+        <div class="blk" style="width:32px; height:32px; border-radius:8px; font-size:9px;">GH</div>
+        <div class="blk" style="width:32px; height:32px; border-radius:8px; font-size:9px;">LN</div>
+        <div class="blk" style="width:32px; height:32px; border-radius:8px; font-size:9px;">@</div>
+      </div>
+    </div>
+
+    <!-- SCROLL İÇERİK -->
+    <div style="flex:1; padding:40px 48px; overflow:hidden; display:flex; flex-direction:column; gap:32px;">
+
+      <!-- Hakkımda -->
+      <div>
+        <div class="lbl" style="margin-bottom:14px;">// 01 — hakkımda</div>
+        <div class="blk" style="height:64px; text-align:center; font-size:10px;">Hakkımda paragraf metni…</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px;">
+          <div class="blk accent" style="height:52px; flex-direction:column; gap:4px;">
+            <div style="font-size:20px; font-weight:700;">2+</div>
+            <div style="font-size:9px;">Yıl Deneyim</div>
+          </div>
+          <div class="blk accent" style="height:52px; flex-direction:column; gap:4px;">
+            <div style="font-size:20px; font-weight:700;">10+</div>
+            <div style="font-size:9px;">Proje</div>
+          </div>
+          <div class="blk accent" style="height:52px; flex-direction:column; gap:4px;">
+            <div style="font-size:20px; font-weight:700;">5+</div>
+            <div style="font-size:9px;">Teknoloji</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px; background:#ffffff06;"></div>
+
+      <!-- Yetenekler -->
+      <div>
+        <div class="lbl" style="margin-bottom:14px;">// 02 — yetenekler</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div class="blk" style="height:72px; flex-direction:column; gap:6px; padding:12px;">
+            <div style="font-size:10px; color:#e0e6f0;">Frontend</div>
+            <div style="display:flex; gap:3px; flex-wrap:wrap; justify-content:center;">
+              <div class="badge" style="font-size:8px; padding:2px 6px;">React</div>
+              <div class="badge" style="font-size:8px; padding:2px 6px;">TS</div>
+            </div>
+          </div>
+          <div class="blk" style="height:72px; flex-direction:column; gap:6px; padding:12px;">
+            <div style="font-size:10px; color:#e0e6f0;">Backend</div>
+            <div style="display:flex; gap:3px; flex-wrap:wrap; justify-content:center;">
+              <div class="badge" style="font-size:8px; padding:2px 6px;">Node</div>
+            </div>
+          </div>
+          <div class="blk" style="height:72px; flex-direction:column; gap:6px; padding:12px;">
+            <div style="font-size:10px; color:#e0e6f0;">Araçlar</div>
+            <div style="display:flex; gap:3px; flex-wrap:wrap; justify-content:center;">
+              <div class="badge" style="font-size:8px; padding:2px 6px;">Git</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     03 — BENTO GRİD
+═════════════════════════════════════════════════ -->
+<div>
+  <div class="section-label">// 03 — bento grid</div>
+  <div class="section-desc">
+    Tüm içerik mozaik kart düzeninde tek sayfada. Büyük kartlar öne çıkan içerik,
+    küçük kartlar özet bilgi. Apple tarzı modern görünüm.
+  </div>
+
+  <div class="canvas" style="padding:24px;">
+    <div style="display:grid; grid-template-columns: 2fr 1.2fr 1.2fr; grid-template-rows:1fr 1fr 1fr; gap:12px; height:100%;">
+
+      <!-- Hero — sol sütun tüm yükseklik -->
+      <div class="blk hero-bg" style="grid-row:span 3; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:28px; gap:10px;">
+        <div class="lbl" style="font-size:9px; margin-bottom:4px;">&lt; HOŞ GELDİNİZ /&gt;</div>
+        <div style="font-size:42px; font-weight:800; color:#fff; line-height:1.1;">Furkan<br><span style="color:#00e676;">Sahin</span></div>
+        <div style="font-family:'Courier New',monospace; font-size:12px; color:#7a8fa6;">Yazılım Geliştirici_</div>
+        <div style="font-size:11px; color:#4a5a6a; line-height:1.6; max-width:240px; margin-top:4px;">Modern web teknolojileriyle kullanıcı odaklı uygulamalar.</div>
+        <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+          <div class="badge">GitHub</div>
+          <div class="badge">LinkedIn</div>
+          <div class="badge">Email</div>
+        </div>
+      </div>
+
+      <!-- Hakkımda -->
+      <div class="blk" style="grid-column:span 2; flex-direction:column; align-items:flex-start; padding:20px; gap:8px;">
+        <div class="lbl" style="font-size:9px;">hakkımda</div>
+        <div style="font-size:11px; color:#7a8fa6; line-height:1.6;">React ekosistemi ve modern JavaScript araçlarıyla kullanıcı deneyimini ön planda tutan, temiz ve sürdürülebilir kod yazmaya odaklanan bir frontend geliştiriciyim.</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="blk accent" style="flex-direction:column; gap:4px;">
+        <div style="font-size:32px; font-weight:800; color:#00e676;">2+</div>
+        <div style="font-size:10px; color:#7a8fa6;">Yıl Deneyim</div>
+      </div>
+      <div class="blk accent" style="flex-direction:column; gap:4px;">
+        <div style="font-size:32px; font-weight:800; color:#00e676;">10+</div>
+        <div style="font-size:10px; color:#7a8fa6;">Proje</div>
+      </div>
+
+      <!-- Yetenekler — full row -->
+      <div class="blk" style="grid-column:span 2; flex-direction:column; align-items:flex-start; padding:18px; gap:10px;">
+        <div class="lbl" style="font-size:9px;">yetenekler</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div class="badge">React</div><div class="badge">TypeScript</div>
+          <div class="badge">Node.js</div><div class="badge">Python</div>
+          <div class="badge">Tailwind</div><div class="badge">Git</div>
+          <div class="badge">Docker</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     04 — ASİMETRİK GRİD
+═════════════════════════════════════════════════ -->
+<div>
+  <div class="section-label">// 04 — asimetrik grid (mevcut yapı + değişiklik)</div>
+  <div class="section-desc">
+    Scroll yapısı korunur, sadece Projects bölümünde 1 büyük "öne çıkan" kart + sağda küçük grid.
+    Skills bölümü dikey kartlar yerine yatay şerit olur.
+  </div>
+
+  <div class="canvas" style="padding:32px; display:flex; flex-direction:column; gap:20px; overflow:hidden;">
+
+    <!-- SKILLS — yatay şerit (değişiklik) -->
+    <div>
+      <div class="lbl" style="font-size:9px; margin-bottom:12px;">// 02 — yetenekler — yatay şerit (yeni)</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+        <div class="blk" style="height:56px; flex-direction:column; gap:5px;">
+          <div style="font-size:11px; font-weight:600; color:#e0e6f0;">Frontend</div>
+          <div style="display:flex; gap:4px;">
+            <div class="badge" style="font-size:8px; padding:1px 6px;">React</div>
+            <div class="badge" style="font-size:8px; padding:1px 6px;">TS</div>
+            <div class="badge" style="font-size:8px; padding:1px 6px;">CSS</div>
+          </div>
+        </div>
+        <div class="blk" style="height:56px; flex-direction:column; gap:5px;">
+          <div style="font-size:11px; font-weight:600; color:#e0e6f0;">Backend</div>
+          <div style="display:flex; gap:4px;">
+            <div class="badge" style="font-size:8px; padding:1px 6px;">Node.js</div>
+            <div class="badge" style="font-size:8px; padding:1px 6px;">Python</div>
+          </div>
+        </div>
+        <div class="blk" style="height:56px; flex-direction:column; gap:5px;">
+          <div style="font-size:11px; font-weight:600; color:#e0e6f0;">Araçlar</div>
+          <div style="display:flex; gap:4px;">
+            <div class="badge" style="font-size:8px; padding:1px 6px;">Git</div>
+            <div class="badge" style="font-size:8px; padding:1px 6px;">Docker</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS — asimetrik (değişiklik) -->
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+      <div class="lbl" style="font-size:9px;">// 03 — projeler — asimetrik düzen (yeni)</div>
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:10px; flex:1;">
+
+        <!-- Büyük öne çıkan kart -->
+        <div class="blk hero-bg" style="flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:24px; gap:8px;">
+          <div class="lbl" style="font-size:9px; color:#00e67680;">öne çıkan proje</div>
+          <div style="font-size:18px; font-weight:700; color:#fff;">E-Ticaret Platformu</div>
+          <div style="font-size:11px; color:#7a8fa6; line-height:1.6;">React ve Node.js ile geliştirilmiş tam kapsamlı e-ticaret uygulaması. Ürün yönetimi, sepet ve ödeme akışı içerir.</div>
+          <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+            <div class="badge">React</div><div class="badge">Node.js</div><div class="badge">Stripe</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <div class="badge" style="color:#00e676;">GitHub ↗</div>
+            <div class="badge" style="color:#00e676;">Demo ↗</div>
+          </div>
+        </div>
+
+        <!-- Sağ küçük grid -->
+        <div style="display:grid; grid-template-rows:1fr 1fr 1fr; gap:10px;">
+          <div class="blk" style="flex-direction:column; gap:4px; padding:14px; align-items:flex-start;">
+            <div style="font-size:11px; font-weight:600; color:#e0e6f0;">Görev Yönetim</div>
+            <div style="display:flex; gap:3px;"><div class="badge" style="font-size:8px;padding:1px 5px;">React</div></div>
+          </div>
+          <div class="blk" style="flex-direction:column; gap:4px; padding:14px; align-items:flex-start;">
+            <div style="font-size:11px; font-weight:600; color:#e0e6f0;">Hava Durumu</div>
+            <div style="display:flex; gap:3px;"><div class="badge" style="font-size:8px;padding:1px 5px;">API</div></div>
+          </div>
+          <div class="blk" style="flex-direction:column; gap:4px; padding:14px; align-items:center; justify-content:center;">
+            <div style="font-size:10px; color:#00e67660; font-family:'Courier New',monospace; letter-spacing:.06em;">+4 proje daha →</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

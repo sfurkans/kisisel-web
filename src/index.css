@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* Renkler */
+  --color-background: #021a0e;
+  --color-accent:     #00e676;
+  --color-foreground: #e0e6f0;
+  --color-muted:      #7a8fa6;
+
+  /* Fontlar */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "Fira Code", "Courier New", monospace;
+
+  /* Animasyon utility sınıfları (animate-* olarak kullanılır) */
+  --animate-blink:      blink      1s   step-end        infinite;
+  --animate-glow-pulse: glow-pulse 2.5s ease-in-out     infinite;
+  --animate-blob:       blob       9s   ease-in-out     infinite;
+  --animate-float:      float      6s   ease-in-out     infinite;
+  --animate-spin-slow:  spin-slow  4s   linear          infinite;
+  --animate-text-glow:  text-glow  3.5s ease-in-out     infinite;
+  --animate-text-fill:  text-fill  3s   ease-in-out     infinite;
+}
+
+/* ─── Keyframes ─────────────────────────────────────── */
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0  8px rgba(0,230,118,.25),
+                0 0 16px rgba(0,230,118,.08);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0,230,118,.45),
+                0 0 40px rgba(0,230,118,.18);
+  }
+}
+
+@keyframes blob {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    transform: translate(18px, -12px) scale(1.04);
+  }
+  66% {
+    border-radius: 40% 60% 40% 60% / 40% 50% 60% 50%;
+    transform: translate(-12px, 14px) scale(.97);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Kontur harflerin içinin dolup boşalması (color) */
+@keyframes text-fill {
+  0%, 100% { color: transparent; }
+  50%      { color: var(--color-foreground); }
+}
+
+/* Neon tabela gibi nefes alan ışıma (text-shadow) */
+@keyframes text-glow {
+  0%, 100% {
+    text-shadow: 0 0 16px rgba(0,230,118,.35),
+                 0 0 38px rgba(0,230,118,.12);
+  }
+  50% {
+    text-shadow: 0 0 26px rgba(0,230,118,.55),
+                 0 0 60px rgba(0,230,118,.22);
+  }
+}
+
+/* ─── Background texture ────────────────────────────── */
+
+/* İnce nokta gridi — kenarlara doğru maskeyle soluklaşır (derinlik) */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 230, 118, 0.55) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.06;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 35%, transparent 100%);
+          mask-image: radial-gradient(ellipse 80% 80% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* Çok hafif grain/noise — düz rengin "boş" hissini kırar */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Base ──────────────────────────────────────────── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar       { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--color-background); }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0,230,118,.25);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,230,118,.45); }
+}

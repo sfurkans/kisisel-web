@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portföy Sitesi — Proje Planı</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d1b2a;
+      color: #e0e6f0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      border-left: 4px solid #00e676;
+      padding-left: 20px;
+      margin-bottom: 48px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .header p {
+      color: #7a8fa6;
+      font-size: 14px;
+      margin-top: 6px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      color: #00e676;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #00e67622;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: #ffffff08;
+      color: #7a8fa6;
+      font-weight: 500;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid #ffffff08;
+      color: #e0e6f0;
+    }
+
+    td:first-child {
+      color: #7a8fa6;
+      width: 220px;
+    }
+
+    td code {
+      background: #00e67615;
+      color: #00e676;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    /* Page structure */
+    .structure {
+      background: #ffffff05;
+      border: 1px solid #ffffff10;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #7a8fa6;
+      line-height: 2;
+    }
+
+    .structure .root { color: #00e676; }
+    .structure .child { color: #e0e6f0; margin-left: 24px; }
+    .structure .subchild { color: #7a8fa6; margin-left: 48px; }
+
+    /* Content blocks */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .content-card {
+      background: #ffffff05;
+      border: 1px solid #ffffff10;
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .content-card h4 {
+      font-size: 12px;
+      color: #00e676;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .content-card p, .content-card li {
+      font-size: 13px;
+      color: #a0b0c0;
+      list-style: none;
+      line-height: 1.8;
+    }
+
+    .content-card li::before {
+      content: '—';
+      color: #00e67650;
+      margin-right: 8px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .stat-badge {
+      background: #00e67610;
+      border: 1px solid #00e67630;
+      color: #00e676;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Animation table */
+    .anim-table td:first-child { color: #e0e6f0; width: 180px; }
+    .anim-table td:last-child { color: #7a8fa6; }
+
+    /* Phase cards */
+    .phases {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .phase {
+      background: #ffffff05;
+      border: 1px solid #ffffff10;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .phase-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .phase-number {
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      color: #00e676;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .phase-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .phase-items li {
+      font-size: 13px;
+      color: #7a8fa6;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .phase-items li::before {
+      content: '›';
+      color: #00e67660;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #00e67610;
+      border: 1px solid #00e67625;
+      color: #00e676;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .phase { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Portföy Sitesi — Proje Planı</h1>
+      <p>furkansahin.dev &nbsp;·&nbsp; React + JS + Tailwind CSS + Framer Motion</p>
+    </div>
+
+    <!-- Tasarım Kararları -->
+    <div class="section">
+      <div class="section-title">Tasarım Kararları</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Konu</th>
+            <th>Karar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Background</td><td><code>#0d1b2a</code></td></tr>
+          <tr><td>Accent</td><td><code>#00e676</code></td></tr>
+          <tr><td>Text</td><td><code>#e0e6f0</code></td></tr>
+          <tr><td>Secondary Text</td><td><code>#7a8fa6</code></td></tr>
+          <tr><td>Font — Başlık/Gövde</td><td>Space Grotesk</td></tr>
+          <tr><td>Font — Mono/Kod</td><td>Fira Code</td></tr>
+          <tr><td>Yapı</td><td>Single page, navbar yok, scroll</td></tr>
+          <tr><td>Stack</td><td>React + JavaScript &nbsp;·&nbsp; Tailwind CSS &nbsp;·&nbsp; Framer Motion</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sayfa Yapısı -->
+    <div class="section">
+      <div class="section-title">Sayfa Yapısı</div>
+      <div class="structure">
+        <div class="root">App</div>
+        <div class="child">├── Hero</div>
+        <div class="child">├── About + Contact</div>
+        <div class="child">├── Skills</div>
+        <div class="child">└── Projects</div>
+      </div>
+    </div>
+
+    <!-- Animasyonlar -->
+    <div class="section">
+      <div class="section-title">Animasyon Kararları</div>
+      <table class="anim-table">
+        <thead>
+          <tr>
+            <th>Bölüm</th>
+            <th>Animasyon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hero</td><td>Typing effect — isim / unvan harf harf yazılıyor</td></tr>
+          <tr><td>Scroll geçişleri</td><td>Fade in — her bölüm scroll'da beliriyor</td></tr>
+          <tr><td>Proje kartları</td><td>Hover: lift (translateY) + border glow + overlay (linkler belirir)</td></tr>
+          <tr><td>Yetenekler</td><td>Kategorili grid, hover'da highlight</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- İçerik -->
+    <div class="section">
+      <div class="section-title">İçerik</div>
+      <div class="content-grid">
+
+        <div class="content-card">
+          <h4>Hero</h4>
+          <ul>
+            <li>İsim: Furkan Sahin</li>
+            <li>Unvan: Yazılım Geliştirici</li>
+            <li>Açıklama: Modern web teknolojileriyle kullanıcı odaklı, temiz ve performanslı uygulamalar geliştiriyorum.</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h4>Hakkımda</h4>
+          <ul>
+            <li>React ekosistemi, temiz kod, en iyi pratikler</li>
+            <li>Sürekli öğrenme, takım çalışması, açık iletişim</li>
+          </ul>
+          <div class="stats-row">
+            <span class="stat-badge">2+ Yıl</span>
+            <span class="stat-badge">10+ Proje</span>
+            <span class="stat-badge">5+ Teknoloji</span>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h4>Yetenekler</h4>
+          <ul>
+            <li>Frontend: React, TypeScript, JavaScript, HTML/CSS, Tailwind CSS</li>
+            <li>Backend: Node.js, Python, PostgreSQL</li>
+            <li>Araçlar: Git, Docker, VS Code, Figma</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h4>Projeler (7 adet)</h4>
+          <ul>
+            <li>E-Ticaret Platformu</li>
+            <li>Görev Yönetim Uygulaması</li>
+            <li>Hava Durumu Uygulaması</li>
+            <li>Blog Platformu</li>
+            <li>Müzik Çalar</li>
+            <li>Kripto Takip</li>
+            <li>Portfolio Şablon</li>
+          </ul>
+        </div>
+
+        <div class="content-card" style="grid-column: 1 / -1;">
+          <h4>İletişim (About içinde)</h4>
+          <ul>
+            <li>GitHub — link sonra eklenecek</li>
+            <li>LinkedIn — link sonra eklenecek</li>
+            <li>Email — link sonra eklenecek</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Fazlar -->
+    <div class="section">
+      <div class="section-title">Geliştirme Fazları</div>
+      <div class="phases">
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 1</span>
+            <span class="phase-title">Proje Kurulumu</span>
+          </div>
+          <ul class="phase-items">
+            <li>Vite + React + JavaScript projesi oluştur</li>
+            <li>Tailwind CSS kur ve yapılandır</li>
+            <li>Framer Motion kur</li>
+            <li>Google Fonts ekle (Space Grotesk, Fira Code)</li>
+            <li>Klasör yapısını oluştur — <span class="badge">components/</span> <span class="badge">data/</span> <span class="badge">utils/</span></li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 2</span>
+            <span class="phase-title">Global Stiller & Config</span>
+          </div>
+          <ul class="phase-items">
+            <li>Tailwind config — custom renkler, fontlar, animasyonlar</li>
+            <li>Global CSS — CSS değişkenleri, base stiller</li>
+            <li>Custom keyframe animasyonlar (typing cursor, glow, blob)</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 3</span>
+            <span class="phase-title">Hero Section</span>
+          </div>
+          <ul class="phase-items">
+            <li>Layout — sol: isim/unvan/açıklama, sağ: dekoratif</li>
+            <li>Typing effect animasyonu</li>
+            <li>Social link butonları</li>
+            <li>Arka plan efektleri (blob, parıltı, aurora)</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 4</span>
+            <span class="phase-title">About + Contact</span>
+          </div>
+          <ul class="phase-items">
+            <li>İki paragraf metin layout'u</li>
+            <li>Stats kartları (2+ Yıl, 10+ Proje, 5+ Teknoloji)</li>
+            <li>Contact linkleri (GitHub, LinkedIn, Email)</li>
+            <li>Fade in scroll animasyonu</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 5</span>
+            <span class="phase-title">Skills Section</span>
+          </div>
+          <ul class="phase-items">
+            <li>3 kategorili layout (Frontend / Backend / Araçlar)</li>
+            <li>Teknoloji badge/kartları</li>
+            <li>Hover highlight efekti</li>
+            <li>Fade in scroll animasyonu</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 6</span>
+            <span class="phase-title">Projects Section</span>
+          </div>
+          <ul class="phase-items">
+            <li>Proje data dosyası — <span class="badge">data/projects.js</span></li>
+            <li>Kart grid layout</li>
+            <li>Hover: lift + border glow + overlay (GitHub / Live linkleri)</li>
+            <li>Fade in scroll animasyonu</li>
+          </ul>
+        </div>
+
+        <div class="phase">
+          <div class="phase-label">
+            <span class="phase-number">Faz 7</span>
+            <span class="phase-title">Son Rötuşlar</span>
+          </div>
+          <ul class="phase-items">
+            <li>Responsive düzenlemeler (mobil / tablet)</li>
+            <li>Tüm scroll animasyonlarını gözden geçir</li>
+            <li>Performans ve kod temizliği</li>
+            <li>Son görsel kontrol</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
